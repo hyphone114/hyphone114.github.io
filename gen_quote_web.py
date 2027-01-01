@@ -12,7 +12,9 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CACHE_FILE = os.path.join(ROOT, "quote_cache.json")
 OUT = os.path.join(ROOT, "site", "index.html")
-QUOTE_DATE = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+NOW_BJ = datetime.now(timezone(timedelta(hours=8)))
+QUOTE_DATE = NOW_BJ.strftime("%Y-%m-%d")
+UPDATE_TIME = NOW_BJ.strftime("%Y-%m-%d %H:%M")
 DEFAULT_MARKUP = 100
 MARKUP_BY_SECTION = {"苹果电脑": 300, "华为/荣耀电脑": 200}
 
@@ -119,7 +121,7 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:24px 16px 40px}
 <body>
 <header>
   <h1>苏州宏源百货 报价单</h1>
-  <p>报价日期 %(date)s · 共 %(total)d 条 · 以当天报价为准</p>
+  <p>报价日期 %(date)s · 最新更新时间 %(updated)s · 共 %(total)d 条 · 以当天报价为准</p>
 </header>
 <nav>%(nav)s</nav>
 <input id="q" placeholder="搜索型号，如：苹果17 / 华为mate / 256G">
@@ -144,6 +146,7 @@ q.addEventListener('input',()=>{
 </html>
 """ % {
     "date": QUOTE_DATE,
+    "updated": UPDATE_TIME,
     "total": total,
     "nav": nav,
     "body": "\n".join(body),
