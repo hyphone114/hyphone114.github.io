@@ -2,9 +2,8 @@ name: Update quote
 
 on:
   schedule:
-    # GitHub.com supports an explicit IANA timezone for schedules.
-    - cron: "17 8-19 * * *"
-      timezone: "Asia/Shanghai"
+    # GitHub Actions cron is UTC: 00:17-11:17 UTC = 08:17-19:17 Beijing time.
+    - cron: "17 0-11 * * *"
   workflow_dispatch:
 
 permissions:
