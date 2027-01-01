@@ -1,0 +1,52 @@
+name: Update quote
+
+on:
+  schedule:
+    # GitHub.com supports an explicit IANA timezone for schedules.
+    - cron: "17 8-19 * * *"
+      timezone: "Asia/Shanghai"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-quote
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Login, fetch and build
+        env:
+          NJH_PHONE: ${{ secrets.NJH_PHONE }}
+          NJH_PASSWORD: ${{ secrets.NJH_PASSWORD }}
+        run: |
+          python login_njhjttx.py auto
+          python gen_quote_all.py --refresh
+          python gen_quote_web.py
+          cp site/index.html index.html
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "No changes to index.html"
+          else
+            git commit -m "Update quote $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M')"
+            git push
+          fi
