@@ -121,7 +121,7 @@ footer{color:var(--sub);font-size:12px;text-align:center;padding:24px 16px 40px}
 <body>
 <header>
   <h1>苏州宏源百货 报价单</h1>
-  <p>报价日期 %(date)s · %(updated)s · 共 %(total)d 条 · 以当天报价为准</p>
+  <p>报价日期 %(date)s · 更新 %(updated)s · 共 %(total)d 条 · 以当天报价为准</p>
 </header>
 <nav>%(nav)s</nav>
 <input id="q" placeholder="搜索型号，如：苹果17 / 华为mate / 256G">
